@@ -108,6 +108,9 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
    * tooltip, and toolbar controls cannot quietly drift apart.
    */
   --control-radius: 0.5rem;
+  --popup-radius: var(--radius-lg);
+  --popup-item-radius: var(--radius-sm);
+  --tooltip-radius: var(--radius-md);
   --sidebar-content-inset: 0.5rem;
   --sidebar-control-gap: 0.5rem;
   --sidebar-icon-color: color-mix(
@@ -2548,6 +2551,19 @@ code {
   --diff-deletion: var(--destructive);
   --diff-addition-foreground: light-dark(var(--color-emerald-700), var(--color-emerald-400));
   --diff-deletion-foreground: light-dark(var(--color-red-700), var(--color-red-400));
+}
+
+/* Keep menu rows concentric with the popup across its p-1 inset. */
+:root[data-popup-corners="curved"] {
+  --popup-radius: calc(var(--control-radius) + --spacing(1));
+  --popup-item-radius: var(--control-radius);
+  --tooltip-radius: var(--control-radius);
+}
+
+:root[data-popup-corners="square"] {
+  --popup-radius: 0px;
+  --popup-item-radius: 0px;
+  --tooltip-radius: 0px;
 }
 
 /* Chat width setting. Comfortable keeps the default --chat-content-max-width,

@@ -400,6 +400,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("transparent transparency solid menus dialogs composer")],
   },
   {
+    id: "popup-corners",
+    title: msg("Popup corners"),
+    to: "/settings/appearance",
+    searchTerms: [msg("radius rounded curved square context menus dropdowns popovers tooltips")],
+  },
+  {
     id: "diff-color-scheme",
     title: msg("Diff colors"),
     to: "/settings/diffs",

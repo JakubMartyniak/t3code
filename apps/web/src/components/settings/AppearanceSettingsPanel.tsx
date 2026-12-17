@@ -14,6 +14,7 @@ import {
   MIN_APPEARANCE_CONTRAST,
   MIN_GLASS_OPACITY,
   MIN_PANEL_ANIMATION_DURATION_MS,
+  PopupCorners,
 } from "@t3tools/contracts/settings";
 import {
   resolveSidebarStageBackdropVariant,
@@ -75,6 +76,12 @@ function environmentIdentificationOptions(
     ["dev-artwork", msg("Dev artwork")],
   ];
 }
+
+const POPUP_CORNER_LABELS: Record<PopupCorners, string | Msg> = {
+  default: msg("Default"),
+  curved: msg({ context: "popup corners" })`Curved`,
+  square: msg({ context: "popup corners" })`Square`,
+};
 
 const CHAT_WIDTH_LABELS: Record<ChatWidth, string | Msg> = {
   comfortable: msg("Comfortable"),
@@ -266,6 +273,42 @@ export function AppearanceSettingsPanel() {
                 type="range"
                 value={settings.glassOpacity}
               />
+            </div>
+          }
+        />
+
+        <SettingsRow
+          {...searchableSetting("popup-corners")}
+          description={gt`Choose the shape of corners on menus, popovers, and tooltips.`}
+          resetAction={
+            settings.popupCorners !== DEFAULT_UNIFIED_SETTINGS.popupCorners ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset popup corners to default`}
+                onClick={() =>
+                  updateSettings({ popupCorners: DEFAULT_UNIFIED_SETTINGS.popupCorners })
+                }
+              />
+            ) : null
+          }
+          control={
+            <div className="w-full sm:w-40">
+              <Select
+                value={settings.popupCorners}
+                onValueChange={(value) => {
+                  if (value !== null) updateSettings({ popupCorners: value });
+                }}
+              >
+                <SelectTrigger size="sm" className="w-full min-w-0" aria-label={gt`Popup corners`}>
+                  <SelectValue>{m(POPUP_CORNER_LABELS[settings.popupCorners])}</SelectValue>
+                </SelectTrigger>
+                <SelectPopup align="end" alignItemWithTrigger={false}>
+                  {PopupCorners.literals.map((value) => (
+                    <SelectItem key={value} value={value}>
+                      {m(POPUP_CORNER_LABELS[value])}
+                    </SelectItem>
+                  ))}
+                </SelectPopup>
+              </Select>
             </div>
           }
         />
